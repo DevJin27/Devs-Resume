@@ -21,9 +21,7 @@ mark.p{background:linear-gradient(transparent 45%,var(--marker3) 45%,var(--marke
 
 .board{min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;position:relative}
 .inner{width:100%;max-width:1300px;margin:0 auto;flex:1;display:flex;flex-direction:column;padding-block:var(--s4);padding-left:max(var(--s5),env(safe-area-inset-left,0px));padding-right:max(116px,env(safe-area-inset-right,0px))}
-.head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3)}
 .tag{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted)}
-.hand{font-family:var(--hand);font-size:26px;font-weight:500;color:var(--muted);line-height:1}
 .body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:var(--s3) 0}
 h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
 h1{font-size:clamp(44px,5.4vw,72px)}
@@ -63,23 +61,26 @@ p{max-width:60ch}
 .n3{transform:rotate(-2deg);bottom:40px;right:-20px}
 
 /* 02 work */
-.work{display:grid;grid-template-columns:1.25fr 1fr;gap:var(--s4);align-items:start}
-.org{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s2)}
-.org img{height:30px;width:auto;display:block}
-.org .when{font-size:14px;color:var(--muted);font-weight:500}
-.sys{padding:14px 0;border-top:1.5px dashed #D9DAD3}
-.sys:first-of-type{border-top:0;padding-top:0}
-.sys h3{margin-bottom:6px}
-.sys p{font-size:15px;line-height:1.45}
-.sys .out{font-weight:700;margin-top:6px}
+.work{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);align-items:stretch}
+.work .wrap,.work .card,.outside .wrap,.outside .card{height:100%}
+.logo{display:block;width:fit-content}
+.logo img{width:auto;display:block}
+.role{font-size:16px;font-weight:700;margin:var(--s2) 0 var(--s3);max-width:none}
+.bullets{list-style:none;display:grid;gap:14px}
+.bullets li{position:relative;padding-left:20px;font-size:16px;line-height:1.5}
+.bullets li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:var(--fg);border-radius:50%}
+.bullets strong{font-weight:800}
+.kicker{font-size:16px;font-weight:700;max-width:none;margin-bottom:var(--s2)}
 .w1{transform:rotate(3deg);top:-26px;right:-22px;width:150px}
 .w2{transform:rotate(-3deg);bottom:-30px;right:28px;width:150px}
 .w3{transform:rotate(2deg);bottom:-58px;left:-34px;width:150px}
 
 /* 03 outside */
-.outside{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);align-items:start}
-.outside h3{font-size:24px;margin:6px 0 var(--s2)}
+.outside{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);align-items:stretch}
+.outside h3{font-size:24px;margin:0 0 var(--s2)}
 .outside p{font-size:15px;line-height:1.5}
+.outside .kicker{font-size:16px}
+.shot{aspect-ratio:16/9;margin-top:var(--s3)}
 .o1{transform:rotate(-3deg);top:-28px;right:-18px;width:160px}
 .o2{transform:rotate(2deg);bottom:-30px;right:-16px;width:150px}
 

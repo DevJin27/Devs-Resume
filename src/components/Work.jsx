@@ -1,5 +1,6 @@
 import Board from './Board.jsx'
 import Note from './Note.jsx'
+import Rich from './Rich.jsx'
 import { work } from '../data.js'
 
 function Org({ org }) {
@@ -9,19 +10,19 @@ function Org({ org }) {
         <Note key={n.text} {...n} />
       ))}
       <div className="card">
-        <div className="org">
-          <a href={org.url} target="_blank" rel="noreferrer" aria-label={org.org}>
-            <img src={org.logo} alt={org.org} style={{ height: org.logoHeight }} />
-          </a>
-          <span className="when">{org.role}</span>
-        </div>
-        {org.systems.map((s) => (
-          <div className="sys" key={s.title}>
-            <h3>{s.title}</h3>
-            <p>{s.body}</p>
-            {s.out && <p className="out">{s.out}</p>}
-          </div>
-        ))}
+        <a className="logo" href={org.url} target="_blank" rel="noreferrer" aria-label={org.org}>
+          <img src={org.logo} alt={org.org} style={{ height: org.logoHeight }} />
+        </a>
+        <p className="role">
+          <mark>{org.role}</mark>
+        </p>
+        <ul className="bullets">
+          {org.bullets.map((b) => (
+            <li key={b}>
+              <Rich text={b} />
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   )
@@ -29,9 +30,9 @@ function Org({ org }) {
 
 export default function Work({ onEnter }) {
   return (
-    <Board id="work" tag="Work" hand="two internships, four things in production" onEnter={onEnter}>
+    <Board id="work" tag="Work" onEnter={onEnter}>
       <h2 className="rv">
-        Where the <mark className="b">hours</mark> went, and how I got them back.
+        <mark className="b">Work</mark> experience
       </h2>
       <div className="work rv">
         {work.map((o) => (

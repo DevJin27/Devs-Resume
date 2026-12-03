@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 // One full-screen board. Adds the `in` class once it scrolls into view so children with `rv` animate in.
-export default function Board({ id, tag, hand, className = '', children, onEnter }) {
+export default function Board({ id, tag, className = '', children, onEnter }) {
   const ref = useRef(null)
   const [seen, setSeen] = useState(false)
 
@@ -24,12 +24,8 @@ export default function Board({ id, tag, hand, className = '', children, onEnter
   }, [id, onEnter])
 
   return (
-    <section ref={ref} id={id} className={`board ${className} ${seen ? 'in' : ''}`}>
+    <section ref={ref} id={id} aria-label={tag} className={`board ${className} ${seen ? 'in' : ''}`}>
       <div className="inner">
-        <div className="head">
-          <span className="tag">{tag}</span>
-          <span className="hand">{hand}</span>
-        </div>
         <div className="body">{children}</div>
       </div>
     </section>

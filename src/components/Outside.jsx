@@ -1,12 +1,13 @@
 import Board from './Board.jsx'
 import Note from './Note.jsx'
+import Photo from './Photo.jsx'
 import { outside } from '../data.js'
 
 export default function Outside({ onEnter }) {
   return (
-    <Board id="outside" tag="Outside the job" hand="the teaching half" onEnter={onEnter}>
+    <Board id="outside" tag="Outside the job" onEnter={onEnter}>
       <h2 className="rv">
-        Learning out loud, <mark className="p">teaching</mark> as I go.
+        <mark className="p">Outside</mark> the job
       </h2>
       <div className="outside rv">
         {outside.map((o) => (
@@ -15,9 +16,12 @@ export default function Outside({ onEnter }) {
               <Note key={n.text} {...n} />
             ))}
             <div className="card">
-              <span className="tag">{o.tag}</span>
+              <p className="kicker">
+                <mark>{o.tag}</mark>
+              </p>
               <h3>{o.title}</h3>
               <p>{o.body}</p>
+              {o.shot && <Photo src={o.shot} alt={`Screenshot: ${o.tag}`} className="shot" />}
             </div>
           </div>
         ))}

@@ -9,7 +9,7 @@ export default function Talk({ onEnter }) {
       <div className="wrap rv" style={{ maxWidth: 860 }}>
         <Note text="reply guaranteed" color="y" cls="t1" />
         <div className="card">
-          <span className="tag">If you're building something and want an engineer who'll talk to your customers first</span>
+          <p className="kicker">If you're building something and want an engineer who'll talk to your customers first</p>
           <a className="mail" href={`mailto:${email}`}>
             <mark>{email}</mark>
           </a>
