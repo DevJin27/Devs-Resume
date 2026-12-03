@@ -98,8 +98,8 @@ export const projects = [
     body:
       'Default prediction paired with a LangGraph agent doing RAG over lending policy, so every decision ships with audit ready reasoning instead of a bare score.',
     out: '0.87 ROC-AUC, real lending data',
-    href: 'https://loanworthy.vercel.app',
-    linkLabel: 'loanworthy.vercel.app',
+    href: 'https://loanvati.vercel.app',
+    linkLabel: 'loanvati.vercel.app',
     image: null,
     slot: 'Snapshot',
     rotate: 'r2',
