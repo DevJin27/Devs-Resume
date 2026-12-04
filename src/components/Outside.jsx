@@ -24,7 +24,7 @@ export default function Outside({ onEnter }) {
                 <div className="shots">
                   {o.shots.map((s) => (
                     <div className="shot tape" key={s.src}>
-                      <img src={s.src} alt={s.alt} loading="lazy" />
+                      <img src={s.src} alt={s.alt} />
                     </div>
                   ))}
                 </div>

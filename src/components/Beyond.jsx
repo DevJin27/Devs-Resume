@@ -22,7 +22,7 @@ function Pics({ images, alt }) {
   return (
     <div className="photo tape collage">
       {images.map((src, i) => (
-        <img key={src} src={src} alt={`${alt} ${i + 1}`} loading="lazy" />
+        <img key={src} src={src} alt={`${alt} ${i + 1}`} />
       ))}
     </div>
   )

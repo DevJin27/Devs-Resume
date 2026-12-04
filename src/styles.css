@@ -113,7 +113,7 @@ p{max-width:60ch}
 .win strong{display:block;font-size:16px;font-weight:800;letter-spacing:-.01em}
 .win span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
 .win .cap{font-family:var(--hand);font-size:21px;font-weight:700;line-height:1.1}
-.b1{transform:rotate(2deg);bottom:-30px;left:-24px;width:160px}
+.b1{transform:rotate(2deg);top:-56px;right:24px;width:160px}
 
 /* 06 talk */
 .talk .mail{font-size:clamp(26px,4.2vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1.1;overflow-wrap:anywhere;display:inline-block;margin:var(--s2) 0 var(--s3)}
