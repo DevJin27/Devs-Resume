@@ -104,8 +104,7 @@ export const projects = [
     out: '0.87 ROC-AUC, real lending data',
     href: 'https://loanvati.vercel.app',
     linkLabel: 'loanvati.vercel.app',
-    image: null,
-    slot: 'Snapshot',
+    images: ['/projects/loanvati-1.jpg', '/projects/loanvati-2.jpg'],
     rotate: 'r2',
   },
   {
