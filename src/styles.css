@@ -93,7 +93,20 @@ p{max-width:60ch}
 /* 04 projects */
 .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4);align-items:start}
 .polaroid{background:var(--card);box-shadow:var(--shadow);padding:14px 14px 18px;position:relative}
-.polaroid .photo{aspect-ratio:4/3;box-shadow:none;margin-bottom:14px}
+.polaroid .photo{aspect-ratio:3/2;box-shadow:none;margin-bottom:14px}
+.shotbtn{display:block;width:100%;position:relative;background:none;border:0;cursor:zoom-in;padding:0;font:inherit;color:inherit}
+.shotbtn .photo{margin-bottom:14px;transition:transform .15s ease-out}
+.shotbtn:hover .photo{transform:scale(1.015)}
+.shotbtn:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.shotbadge{position:absolute;right:10px;bottom:24px;background:var(--fg);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;padding:5px 9px}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(20,20,18,.88);display:flex;align-items:center;justify-content:center;padding:var(--s4);cursor:zoom-out}
+.lb img{max-width:min(94vw,1500px);max-height:88vh;display:block;box-shadow:0 20px 60px rgba(0,0,0,.45);cursor:default;background:#fff}
+.lb-x,.lb-n{position:absolute;background:var(--card);color:var(--fg);border:0;cursor:pointer;font:700 28px/1 var(--sans);width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.lb-x{top:20px;right:20px}
+.lb-n{top:50%;transform:translateY(-50%)}
+.lb-prev{left:20px}.lb-next{right:20px}
+.lb-count{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#fff;font-size:13px;font-weight:700;letter-spacing:.06em}
+.lb-x:focus-visible,.lb-n:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
 .polaroid h3{font-size:21px;margin-bottom:2px}
 .polaroid .kind{font-size:13.5px;color:var(--muted);margin-bottom:10px;font-weight:500}
 .polaroid p{font-size:14.5px;line-height:1.45}

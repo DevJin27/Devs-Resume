@@ -93,8 +93,7 @@ export const projects = [
     out: '150+ hrs / week of manual entry removed',
     href: null,
     linkLabel: 'Built at Almabase',
-    image: null,
-    slot: 'Snapshot',
+    images: ['/projects/arlo-1.jpg', '/projects/arlo-2.jpg'],
     rotate: 'r1',
   },
   {
@@ -117,8 +116,7 @@ export const projects = [
     out: '$5,000 a quarter saved',
     href: null,
     linkLabel: 'Built at Almabase',
-    image: null,
-    slot: 'Snapshot',
+    images: ['/projects/micro-1.jpg', '/projects/micro-2.jpg'],
     rotate: 'r3',
   },
 ]
