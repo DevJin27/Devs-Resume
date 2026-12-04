@@ -1,6 +1,5 @@
 import Board from './Board.jsx'
 import Note from './Note.jsx'
-import Photo from './Photo.jsx'
 import { outside } from '../data.js'
 
 export default function Outside({ onEnter }) {
@@ -21,7 +20,15 @@ export default function Outside({ onEnter }) {
               </p>
               <h3>{o.title}</h3>
               <p>{o.body}</p>
-              {o.shot && <Photo src={o.shot} alt={`Screenshot: ${o.tag}`} className="shot" />}
+              {o.shots && o.shots.length > 0 && (
+                <div className="shots">
+                  {o.shots.map((s) => (
+                    <div className="shot tape" key={s.src}>
+                      <img src={s.src} alt={s.alt} loading="lazy" />
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         ))}

@@ -4,18 +4,22 @@ import { projects } from '../data.js'
 
 export default function Projects({ onEnter }) {
   return (
-    <Board id="projects" tag="Projects" hand="built because I wanted them to exist" onEnter={onEnter}>
+    <Board id="projects" tag="Projects" onEnter={onEnter}>
       <div className="projects rv">
         {projects.map((p) => (
           <div className={`polaroid ${p.rotate}`} key={p.name}>
-            <Photo src={p.image} alt={p.name} label={p.slot} />
+            {p.image && <Photo src={p.image} alt={p.name} label={p.slot} />}
             <h3>{p.name}</h3>
             <div className="kind">{p.kind}</div>
             <p>{p.body}</p>
             <div className="out">{p.out}</div>
-            <a className="link go" href={p.href} target={p.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
-              {p.linkLabel}
-            </a>
+            {p.href ? (
+              <a className="link go" href={p.href} target="_blank" rel="noreferrer">
+                {p.linkLabel}
+              </a>
+            ) : (
+              <span className="go muted">{p.linkLabel}</span>
+            )}
           </div>
         ))}
       </div>

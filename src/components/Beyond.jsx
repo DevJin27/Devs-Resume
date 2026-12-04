@@ -15,9 +15,22 @@ function Highlighted({ text, highlight }) {
   )
 }
 
+// One image shows as a taped photo; several show as a collage (first one wide on top).
+function Pics({ images, alt }) {
+  if (!images || images.length === 0) return <Photo alt={alt} />
+  if (images.length === 1) return <Photo src={images[0]} alt={alt} />
+  return (
+    <div className="photo tape collage">
+      {images.map((src, i) => (
+        <img key={src} src={src} alt={`${alt} ${i + 1}`} loading="lazy" />
+      ))}
+    </div>
+  )
+}
+
 export default function Beyond({ onEnter }) {
   return (
-    <Board id="beyond" tag="Beyond the code" hand="the commercial half" onEnter={onEnter}>
+    <Board id="beyond" tag="Beyond the code" onEnter={onEnter}>
       <div className="beyond rv">
         <div className="wrap">
           <div className="card">
@@ -31,7 +44,7 @@ export default function Beyond({ onEnter }) {
         <div className="wins">
           {beyond.wins.map((w) => (
             <div className="win" key={w.cap}>
-              <Photo src={w.image} alt={w.cap} />
+              <Pics images={w.images} alt={w.cap} />
               <div className="cap">{w.cap}</div>
               <span>{w.text}</span>
             </div>
